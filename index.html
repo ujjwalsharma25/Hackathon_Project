@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found - college | Lost & Found college</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="advanced.css">
+    <link rel="stylesheet" href="map.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="interactions.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-bullhorn"></i> Lost<span class="highlight">Found</span>
+            <span class="english-title">- LOST &<span class="highlight"> FOUND</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">View Map</a></li>
+            <li><a href="#">Alerts</a></li>
+            <li><button class="btn-login">Login / Sign Up</button></li>
+        </ul>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <span class="badge-pill">Lost And Found Tracker of MIET </span>
+            <h1>"We are here to help you<br>find your lost belongings"</h1>
+            <p>Post a lost notice or find the owner of an item you found easily.</p>
+            
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="What are you searching for? (Example: Aadhaar card, bike key...)">
+                <button class="btn-search">Search</button>
+            </div>
+
+            <div class="hero-actions">
+                <button class="btn-action btn-lost" onclick="openModal('lost')">
+                    <i class="fa-solid fa-circle-exclamation"></i> I Lost Something
+                </button>
+                <button class="btn-action btn-found" onclick="openModal('found')">
+                    <i class="fa-solid fa-hand-holding-heart"></i> I Found Something
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-container">
+        <div class="stat-box">
+            <h3>1,500+</h3>
+            <p>Resolved Cases</p>
+        </div>
+        <div class="stat-box">
+            <h3>28</h3>
+            <p>Active States</p>
+        </div>
+        <div class="stat-box">
+            <h3>5,000+</h3>
+            <p>Active Users</p>
+        </div>
+    </section>
+
+    <section class="listings">
+        <div class="section-header">
+            <h2>Recent Notices</h2>
+            <div class="listing-tabs">
+                <button class="tab-btn active" onclick="filterItems('all')">All</button>
+                <button class="tab-btn" onclick="filterItems('lost')">Lost</button>
+                <button class="tab-btn" onclick="filterItems('found')">Found</button>
+            </div>
+        </div>
+        
+        <div class="grid-container" id="items-grid">
+        </div>
+    </section>
+
+    <div id="postModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Post Notice</h2>
+            <form id="postForm">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" placeholder="Example: Black leather wallet" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select>
+                        <option>Documents (Aadhaar/Passport)</option>
+                        <option>Mobile/Electronics</option>
+                        <option>Pets</option>
+                        <option>Others</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Location (City/Area)</label>
+                    <input type="text" placeholder="Example: MIET Parking, Meerut" required>
+                </div>
+                <div class="form-group">
+                    <label>Add Image</label>
+                    <div class="file-upload">
+                        <input type="file" accept="image/*">
+                        <span><i class="fa-solid fa-cloud-arrow-up"></i> Upload Image</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Post</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Lost & Found India Network. All rights reserved.</p>
+    </footer>
+
+    <link rel="stylesheet" href="navbar.css">
+<script src="navbar.js"></script>
+
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js"></script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script src="script.js"></script>
+    
+    <link rel="stylesheet" href="advanced.css">
+    <script src="advanced.js"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="map.css">
+    <script src="map.js"></script>
+
+    <link rel="stylesheet" href="interactions.css">
+    <script src="interactions.js"></script>
+
+    <script src="signup.js"></script>
+
+    <script src="validation.js"></script>
+
+    <script src="enter.js"></script>
+
+</body> 
+</html>

@@ -1,0 +1,68 @@
+/* navbar.css - Interactive Design for Menu Bar */
+
+/* 1. Hover Effect (Sliding Underline) */
+.nav-links a {
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #009e60; /* green color */
+    transition: width 0.3s ease-in-out;
+    border-radius: 2px;
+}
+
+.nav-links a:hover::after {
+    width: 100%; /* full underline appears on hover */
+}
+
+/* 2. Menu bar style after scrolling (Sticky Navbar) */
+.navbar {
+    transition: all 0.4s ease; /* smooth transition */
+}
+
+.navbar.scrolled {
+    padding: 10px 5%; /* height becomes smaller */
+    background: rgba(255, 255, 255, 0.98); /* background becomes solid */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* stronger shadow */
+}
+
+/* 3. Logo animation */
+.navbar.scrolled .logo {
+    font-size: 1.5rem; /* logo becomes slightly smaller */
+}
+
+/* 4. Dark mode support */
+[data-theme="dark"] .navbar.scrolled {
+    background: rgba(30, 41, 59, 0.98);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* 5. Ripple effect on button (water wave effect) position */
+.btn-login {
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(0);
+    animation: ripple-animation 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}

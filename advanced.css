@@ -1,0 +1,82 @@
+/* advanced.css - new style */
+
+/* Dark mode color variables */
+[data-theme="dark"] {
+    --light: #0f172a;
+    --dark: #f8fafc;
+    --glass: rgba(15, 23, 42, 0.95);
+    --shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+[data-theme="dark"] .card, 
+[data-theme="dark"] .search-box,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .stats-container,
+[data-theme="dark"] .tab-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .card h3,
+[data-theme="dark"] .logo {
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .search-box input {
+    background: transparent;
+    color: white;
+}
+
+/* Floating dark mode button */
+.theme-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 9999;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: rotate(45deg) scale(1.1);
+}
+
+/* Voice search icon animation */
+.fa-microphone {
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.listening {
+    color: var(--secondary) !important;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Image preview style */
+.image-preview-area {
+    margin-top: 10px;
+    width: 100%;
+    height: 150px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    display: none;
+    border: 2px solid var(--primary);
+}

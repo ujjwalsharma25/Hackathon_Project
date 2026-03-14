@@ -1,0 +1,52 @@
+/* mobile.css - Hamburger Menu Design */
+
+@media (max-width: 768px) {
+    /* Menu will be hidden initially, but ready for animation */
+    .nav-links {
+        display: flex !important; /* overriding previous display: none */
+        position: fixed;
+        right: -100%; /* will stay outside the screen */
+        top: 70px; /* below the navbar */
+        height: calc(100vh - 70px);
+        background-color: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 60%; /* menu width */
+        transition: transform 0.4s ease-in-out;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        z-index: 999;
+        gap: 25px;
+    }
+
+    /* When JavaScript adds this class, the menu will slide in */
+    .nav-links.nav-active {
+        transform: translateX(-100%); /* will come inside the screen */
+    }
+
+    /* Menu item styles */
+    .nav-links li {
+        opacity: 0; /* hidden initially */
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Animation effect */
+    @keyframes navLinkFade {
+        from { opacity: 0; transform: translateX(50px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Hamburger icon style */
+    .hamburger {
+        z-index: 1000;
+        cursor: pointer;
+    }
+    
+    /* Icon rotation animation */
+    .hamburger.toggle i {
+        transform: rotate(90deg);
+        transition: 0.3s;
+        color: var(--secondary);
+    }
+}
